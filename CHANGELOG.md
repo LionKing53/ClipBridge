@@ -1,5 +1,18 @@
 # Değişiklik kaydı
 
+## Kişisel kurulum — 2026-11-05
+
+- Açık kullanıcı onayıyla `1c251a0` QR düzeltmesi (`f7106a7` teslim kaynağı) eski
+  kurulu uygulamaya 16 dosyalık uyumluluk yamasıyla aktarıldı. Native/runtime,
+  veri kökü ve CA/hostname/anahtar korunur; tam sürüm yükseltmesi veya göç değildir.
+- Özel yedek: 2.256 dosya doğrulandı; 71 korunan veri dosyası değişmedi. Geçmiş,
+  favoriler ve dil korundu; yalnız program geri alma hazırdır. 177/177 test,
+  Edge TR/EN UI, sentetik uyarlanmış HTTP/bağlam/parse kontrolleri ve kurulu
+  health/idle/maskelenmiş dialog doğrulaması geçti.
+- Gerçek cihaz QR/UAC/firewall/aktarım kabulü yapılmadı. Kişisel sürümün eski genel
+  izin temizliği/kaldırması değiştirilmedi; yeni dar sertifika izninin ayrı temizleme
+  yardımcısı bulunur. Yayımlanmış paketler korunur, GitHub işlemi yapılmadı.
+
 ## Unreleased — 2026-11-05
 
 - Kaynak commit'i `1c251a0`; kişisel kuruluma uygulanmadı.

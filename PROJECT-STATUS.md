@@ -1,5 +1,31 @@
 # ClipBridge — proje durumu
 
+## Kişisel kurulum — sertifika QR uyumluluk yaması — 2026-11-05
+
+- Kullanıcı ayrıca kurulu uygulamaya aktarımı onayladı. Canonical QR düzeltmesi
+  `1c251a0`, teslim kaynağı `f7106a7` üzerinden eski kuruluma dar uyumluluk yaması
+  olarak uygulandı. Eski çekirdek ve veri düzeni korunur; tam güncel kaynak sürümüne
+  geçiş değildir. Makineye özgü tarif/hash/yedek/geri alma kayıtları Git dışında.
+- 16 program dosyası: QR arayüz/API, mevcut açık CA'yı kullanan oturum, kesin eski
+  kurulum bağlamı ve yalnız sertifikaya ait yeni sabit izin yardımcıları. Canonical
+  resolver/guard, eski trust/remove yardımcıları, native EXE, Node, WebView SDK,
+  kurulum yolu ve kullanıcı verileri değiştirilmedi. Kurucu çalıştırılmadı.
+- Uygulama kısa süre durduruldu; checkout dışındaki özel ACL'li 2.256 dosyalık
+  yedek dosya özetleriyle doğrulandı. 71 korunan veri dosyası başlangıç öncesi ve
+  sonrası aynı kaldı. Geçmiş/favori sayıları ve dil korundu; tema/kimlik/ağ/dosyalar
+  hash kontrolü kapsamındadır. Yalnız program geri alma yolu hazır, çalıştırılmadı.
+  Pano API anahtarı korunur; masaüstünün geçici oturum anahtarı normal açılışta yenilenir.
+- Yeniden 177/177 Windows testi, Edge TR/EN UI, uyarlanmış sahte HTTP yetki/QR/iptal,
+  PowerShell parse-only ve sentetik konumda production bağlam reddi geçti. Kurulu
+  sistemde health/idle API ve özel veri gösterilmeden yeni cihaz dialogu doğrulandı;
+  native/runtime/SDK özetleri yedekle aynı. Kayıt `.local/certificate-deployment.json`.
+- Gerçek QR indirme, UAC/firewall/sertifika ve aktarım testi bu adımda yapılmadı.
+  Yeni dar izin ancak kullanıcı oturumu başlatıp Windows onayı verdiğinde hazırlanır.
+  Eski kurulumun izin temizleme UI'si etkinleştirilmedi; bu yüzden kişisel metin
+  otomatik temizleme düğmesi vaat etmez. Yeni certificate-only temizlik yardımcısı
+  hazırdır; mevcut genel kaldırıcı değiştirilmedi/çalıştırılmadı. İndirmenin kapanması
+  kuralı silmez. Temiz Windows/iPhone kabulü hâlâ bekler; yayın/EXE üretimi yoktur.
+
 ## Yayımlanmamış — ek cihaz sertifika QR'ı — 2026-11-05
 
 - Uygulama/test/rehber kaynak commit'i `1c251a0`; bu bölümün sonraki kayıt commit'i

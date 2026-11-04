@@ -1,5 +1,13 @@
 # Geliştirme ve yayın kapıları
 
+2026-11-05 kişisel aktarım: kullanıcı onayıyla QR düzeltmesinin eski kurulum için
+16 dosyalık yaması uygulandı; 2.256 dosya özel yedek doğrulaması ve 71 veri dosyası
+koruma kontrolü geçti. Native/runtime değişmedi. 177/177 test, Edge TR/EN, uyarlanmış
+sentetik HTTP ve kurulu health/idle/maskelenmiş UI geçti. Gerçek yeni cihaz QR/UAC/
+firewall/aktarım ve temiz kurucu kabulü hâlâ bekler. Genel güncelleyici, yeni EXE
+veya GitHub yayını değildir. Ayrıntı PROJECT-STATUS.md'de; önceki uygulanmadı
+satırları bu onaydan önceki kaynak geliştirme durumudur.
+
 2026-11-05, yayımlanmamış ek cihaz QR düzeltmesi: ilk kurulumdan sonra mevcut CA
 yalnız açık sertifika sunan geçici HTTP 32148 bağlantısıyla indirilebilir. Açık
 kullanıcı onayıyla dar certificate firewall izni, cihazda parmak izi/tam güven,

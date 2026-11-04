@@ -31,7 +31,8 @@ to the runtime executable, Private profile, approved interface and LocalSubnet.
 It does not change Windows network category. Cancel, timeout and shutdown close
 the listener; the owned rule remains until permission cleanup/removal. The legacy
 `/local-setup` HTTPS guide remains for already trusted devices. This source change
-is not in the published 1.2.2 installer or the owner's existing installation.
+is not in the published 1.2.2 installer. The owner-authorized legacy compatibility
+patch is recorded separately; it is not a general updater or installer acceptance.
 
 ## Yeni iPhone veya iPad — henüz yayımlanmamış kaynak değişikliği
 
@@ -59,8 +60,9 @@ kimlik ve aktarımlar değişmez. İzin yalnız program, Private profil, onaylı
 ve LocalSubnet kapsamındadır; Windows ağ kategorisini değiştirmez. İptal, süre
 dolması ve kapanış dinleyiciyi kapatır; uygulamaya ait kural izin temizliğine veya
 kaldırmaya kadar kalır. Eski `/local-setup` HTTPS rehberi güven verilmiş cihazlar
-için korunur. Bu kaynak değişikliği yayımlanan 1.2.2 kurucusunda veya mevcut kişisel
-kurulumda henüz yoktur.
+için korunur. Bu kaynak değişikliği yayımlanan 1.2.2 kurucusunda yoktur. Kullanıcı
+onaylı kişisel uyumluluk yaması ayrıca kaydedilir; genel güncelleyici veya kurucu
+kabul testi değildir.
 
 ## English
 

@@ -128,6 +128,21 @@ guard removal, unguarded packaging or personal-machine acceptance.
 
 ## Deployment/release gates
 
+### Personal certificate-QR compatibility patch — owner request 2026-11-05
+
+The owner separately authorizes applying the tested additional-device QR fix to
+their existing legacy installation. Prepare a narrow reviewed program-only patch
+with an exact legacy path/context adapter; do not copy the current startup/data
+resolver over that installation. Verify a private backup outside the checkout and
+keep a hash-bound code-only rollback. A scoped stop/restart and read-only health,
+resource and masked desktop UI checks are authorized. Preserve keys, CA/hostname,
+networks, history, favorites, inbox, theme and language; no schema migration,
+reinstall, native binary rebuild or data reset. Do not begin a real certificate
+download/UAC/firewall operation or real clipboard test during deployment; those
+require separate acceptance. Machine-specific adaptation/deployment metadata stays
+ignored. Existing legacy trust/removal behavior is not silently replaced. No
+GitHub operations or modification of published artifacts.
+
 ### Additional-device certificate QR — owner request 2026-11-04
 
 Fix certificate delivery after first setup in canonical source, preserving the
