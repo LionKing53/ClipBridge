@@ -1,5 +1,14 @@
 # Geliştirme ve yayın kapıları
 
+2026-11-05, yayımlanmamış ek cihaz QR düzeltmesi: ilk kurulumdan sonra mevcut CA
+yalnız açık sertifika sunan geçici HTTP 32148 bağlantısıyla indirilebilir. Açık
+kullanıcı onayıyla dar certificate firewall izni, cihazda parmak izi/tam güven,
+TR/EN ekran ve rehber hazır. Ortak erişim anahtarı modeli değişmedi; cihaz başına
+anahtar/iptal kapsam dışı. 177/177 Windows testi, Edge TR/EN UI ve kaynak kapısı geçti.
+Gerçek yeni cihaz QR/UAC/firewall kabulü bekler. Kişisel kuruluma uygulama, yeni
+paketleme ve yayın yapılmadı; 1.2.2 indirmeleri bu değişikliği içermez. Önceki temiz
+Windows/iPhone kurucu kabulü de beklemeye devam eder.
+
 2026-10-15: v1.2.2-experimental.1 (tag 8b2c0dc) yayımlandı. Tek EXE, eşleşen
 kaynak ZIP'i, checksum ve opsiyonel rehber ZIP'i birlikte/eşit erişimle sunulur;
 server hash/size ve anonim indirme geçti. 169/169 test ve Edge UI tekrar geçti.

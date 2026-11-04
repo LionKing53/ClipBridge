@@ -128,6 +128,21 @@ guard removal, unguarded packaging or personal-machine acceptance.
 
 ## Deployment/release gates
 
+### Additional-device certificate QR — owner request 2026-11-04
+
+Fix certificate delivery after first setup in canonical source, preserving the
+existing CA, shared access key, network trust, running TLS and user data. The new
+flow is certificate download/trust confirmation, not per-device authentication
+or an automatic end-to-end verification. Use the bounded public-only HTTP
+bootstrap separately on TCP 32148 (production local port + 1), with a fixed owned
+Private/interface/LocalSubnet/program-scoped permission on an already trusted
+Private network. It must not change Windows network category or restart TLS.
+Never send clipboard data, pairing credentials or private keys through that QR.
+Tests use loopback/synthetic networks and permission adapters only. No real UAC,
+firewall/certificate changes, installer execution, personal deployment or GitHub
+operations follow from this task. A personal compatibility update needs separate
+reviewed backup/deployment authorization; do not copy source over the legacy app.
+
 ### Standalone experimental publication — owner decision 2026-10-15
 
 The owner explicitly authorizes the publication conversation to review and

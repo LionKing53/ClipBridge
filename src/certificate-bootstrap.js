@@ -16,19 +16,29 @@ export async function startCertificateBootstrap({ context, certificate, address,
   if (!ca.ca || !ca.checkIssued(ca) || !ca.verify(ca.publicKey)) throw new Error('Expected self-signed public CA certificate.');
   if (now() < Date.parse(ca.validFrom) || now() >= Date.parse(ca.validTo)) throw new Error('Public CA certificate is not currently valid.');
   const route = '/certificate/' + randomBytes(24).toString('hex') + '.cer';
-  const expiresAt = now() + ttlMs; let downloads = 0, closed = false;
-  const server = http.createServer(async (req, res) => {
+  const expiresAt = now() + ttlMs; let downloads = 0, admissions = 0, closed = false;
+  const server = http.createServer({maxHeaderSize:8192},async (req, res) => {
+    let admitted = false;
     res.setHeader('Cache-Control', 'no-store'); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer');
     try {
       if (closed || now() >= expiresAt || downloads >= 16) { res.writeHead(410); res.end(); return; }
-      if (req.headers.host !== `${address}:${server.address().port}` || req.headers.origin || !await isAllowed(req)) { res.writeHead(403); res.end(); return; }
+      if (req.headers.host !== `${address}:${server.address().port}` || req.headers.origin || req.headers.authorization) { res.writeHead(403); res.end(); return; }
       if (req.method !== 'GET' || req.url !== route) { res.writeHead(404); res.end(); return; }
+      // Unknown paths must not trigger expensive OS network reads. Bound even
+      // valid-link admission work while a recipient retries the same download.
+      if (admissions >= 4) { res.writeHead(429); res.end(); return; }
+      admissions++; admitted = true;
+      if (!await isAllowed(req)) { res.writeHead(403); res.end(); return; }
+      // Admission may have awaited a network check while the session expired or
+      // another request consumed the last download. Recheck before sending bytes.
+      if (closed || now() >= expiresAt || downloads >= 16) { res.writeHead(410); res.end(); return; }
       downloads++;
       res.writeHead(200, { 'Content-Type': 'application/x-x509-ca-cert', 'Content-Disposition': 'attachment; filename="ClipBridge-Local-CA.cer"', 'Content-Length': ca.raw.length });
       res.end(ca.raw);
     } catch { if (!res.headersSent) res.writeHead(403); res.end(); }
+    finally { if (admitted) admissions--; }
   });
-  server.requestTimeout = 10000; server.headersTimeout = 10000;
+  server.requestTimeout = 10000; server.headersTimeout = 10000; server.keepAliveTimeout = 1000; server.maxConnections = 16;
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, address, resolve); });
   let timer;
   const close = async () => { if (closed) return; closed = true; clearTimeout(timer); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); };

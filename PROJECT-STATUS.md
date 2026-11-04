@@ -1,5 +1,36 @@
 # ClipBridge — proje durumu
 
+## Yayımlanmamış — ek cihaz sertifika QR'ı — 2026-11-05
+
+- Başlangıç kaynak commit'i `9e8d013`, çalışma ağacı temizdi; geliştirme kilidiyle
+  kaynak değişikliği yapıldı. Bağlantı ekranındaki Yeni cihaz bağla / Connect another
+  device, ilk kurulum sonrasında mevcut açık CA için ayrı indirme oturumu açar.
+  Eski QR'ın HTTPS güveni önceden varmış varsayımı kaldırıldı; eski `/local-setup`
+  rehberi uyumluluk için korunur. Önceki unauthorized yanıtının kesin nedeni
+  doğrulanmadı; pano uç noktalarının kimlik doğrulaması gevşetilmedi.
+- Geçici HTTP dinleyicisi iki dakika, rastgele yol, en fazla 16 indirme / 4 eşzamanlı
+  ağ kontrolü; yalnız açık CA, parmak izi karşılaştırması ve cihazda elle kök güveni.
+  Başlık/baglanti limitleri ve async kabul sonrası süre/kapanış kontrolü bulunur.
+  API anahtarı veya özel anahtar sunulmaz. Tailscale gerekli değildir.
+- Önceden onaylı ve halen Private olan tam ağ/arayüz tekrar kontrol edilir. Sabit
+  UAC yardımcısının ayrı certificate işlemi yalnız TCP 32148 için program/Private/
+  arayüz/LocalSubnet kuralı verir; ağ kategorisini veya HTTPS/mDNS kurallarını
+  değiştirmez. Kural uygulamaya ait izin temizliği/kaldırma tarafından tanınır.
+  Oturum kapanınca dinleyici kapanır; firewall kuralı temizliğe kadar kalır.
+- Mevcut TLS 32147 kapanmaz; CA/hostname, ortak erişim anahtarı ve ayarlar değişmez.
+  Tüm cihazlar halen ortak anahtar/pano kullanır; cihaz başına kayıt/anahtar/iptal
+  eklenmedi. Kullanıcı güven onayı otomatik uçtan uca başarı sayılmaz.
+- Doğrulama: Windows üzerinde 177/177 test, sıfır atlama; Edge TR/EN UI testi,
+  İngilizce dialog görsel kontrolü, kaynak kapısı (188 metin + 4 onaylı PNG /
+  121 bağımlılık girdisi) ve diff kontrolü geçti. İlk koşudaki dinamik çeviri anahtarı
+  testi hatası statik faz eşlemesiyle düzeltildi; tam paket yeniden geçti.
+  Testler geçici veri/loopback ve sahte işletim sistemi adaptörleri kullandı.
+- Gerçek yeni cihaz QR/UAC/firewall/sertifika kabulü yapılmadı. Kullanıcının iPad'de
+  elle CA yükleme sonrası bildirdiği başarı mevcut kişisel kuruluma aittir;
+  yeni QR veya temiz kurucu kabulü değildir. Kişisel uygulama/veriler değiştirilmedi,
+  EXE üretilmedi, sürüm artırılmadı, yayımlanan 1.2.2 paketleri değişmedi. GitHub
+  işlemi yapılmadı. Kurulu uygulamaya uygulama ayrı yedekli uyumluluk adımıdır.
+
 ## 1.2.2 tek EXE ön sürümü yayımlandı — 2026-10-15
 
 - Kullanıcı onayıyla yeni experimental/prerelease açıldı:

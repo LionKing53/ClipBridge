@@ -106,7 +106,7 @@ async function refresh() {
     $('#local-badge').textContent = local.state === 'ready' ? t('m_cbd63699a557') : t('m_7764ff934df6');
     $('#local-badge').classList.toggle('ready', local.state === 'ready');
     renderNetworks();
-    $('#local-setup').disabled = !local.configured;
+    $('#local-setup').disabled = local.state !== 'ready';
     $('#setup-wizard').disabled = !state.setup?.available || state.setup?.busy;
     $('#pair-local').disabled = local.state !== 'ready';
     if (local.state === 'ready') {
@@ -220,13 +220,45 @@ document.querySelectorAll('[data-copy-endpoint]').forEach(button => button.oncli
   if (!value) throw new Error(t('m_774be01543bd'));
   await navigator.clipboard.writeText(value); toast(t('m_d99fa7a1f4e0'));
 }));
-$('#local-setup').onclick = () => action(async () => {
-  const data = await api('local-setup');
-  let dialog = $('#local-setup-dialog');
-  if (!dialog) { dialog = document.createElement('dialog'); dialog.id = 'local-setup-dialog'; document.body.append(dialog); }
-  dialog.innerHTML = `<div class="dialog-top"><span class="eyebrow">${t('m_d43d39be69e5')}</span><button class="icon-button" aria-label="${t('m_7b31a9fc4816')}">×</button></div><h2>${t('m_c4ec69dc4883')}</h2><p>${t('m_9bdedf9ae4b9')}</p><img class="local-qr" alt="${t('m_a12f90594523')}" src="${data.qr}"><p class="mono">${escape(data.url)}</p><p class="muted">${t('m_a3b619807d17')}</p><p class="mono">SHA-256: ${escape(data.fingerprint)}</p>`;
-  dialog.querySelector('button').onclick = () => dialog.close(); dialog.showModal();
-});
+let deviceActionBusy = false, deviceRenderRevision = 0;
+async function renderDeviceCertificate() {
+  const revision = ++deviceRenderRevision;
+  const data = await api('device-certificate'), dialog = $('#device-certificate-dialog');
+  if (revision !== deviceRenderRevision) return;
+  const ready = data.phase === 'certificate' && data.expiresAt > Date.now();
+  const phaseText = { idle: t('device.idle'), preparing: t('device.preparing'), certificate: t('device.certificate'), expired: t('device.expired'), complete: t('device.complete') };
+  $('#device-status').textContent = !data.available ? t('device.unavailable') : (phaseText[data.phase] || phaseText.idle);
+  $('#device-start').hidden = ready;
+  $('#device-download').hidden = !ready;
+  $('#device-begin').disabled = deviceActionBusy || data.busy || !data.available;
+  $('#device-confirm').disabled = deviceActionBusy || data.busy || !ready;
+  $('#device-close').disabled = deviceActionBusy || data.busy;
+  if (dialog.dataset.session !== (data.downloadUrl || data.phase)) {
+    dialog.dataset.session = data.downloadUrl || data.phase;
+    $('#device-phone-fingerprint').value = ''; $('#device-trust').checked = false;
+  }
+  if (ready) {
+    $('#device-qr').src = data.qr; $('#device-url').textContent = data.downloadUrl;
+    $('#device-fingerprint').textContent = data.fingerprint;
+  } else {
+    $('#device-qr').removeAttribute('src'); $('#device-url').textContent = ''; $('#device-fingerprint').textContent = '';
+  }
+}
+async function deviceAction(route, body) {
+  if (deviceActionBusy) return;
+  deviceActionBusy = true;
+  deviceRenderRevision++;
+  for (const id of ['device-begin','device-confirm','device-close']) $('#' + id).disabled = true;
+  try { await api('device-certificate/' + route,{method:'POST',body:JSON.stringify({...body,confirmed:true})}); }
+  finally { deviceActionBusy = false; await renderDeviceCertificate(); }
+}
+$('#local-setup').onclick = () => action(async () => { await renderDeviceCertificate(); $('#device-certificate-dialog').showModal(); });
+$('#device-begin').onclick = () => action(() => deviceAction('begin',{}));
+$('#device-confirm').onclick = () => action(() => deviceAction('confirm',{fingerprintFromPhone:$('#device-phone-fingerprint').value,confirmedTrust:$('#device-trust').checked}));
+const closeDevice = () => action(async () => { await deviceAction('cancel',{}); $('#device-certificate-dialog').close(); });
+$('#device-close').onclick = closeDevice;
+$('#device-certificate-dialog').addEventListener('cancel',event => { event.preventDefault(); if (!deviceActionBusy) closeDevice(); });
+setInterval(() => { if ($('#device-certificate-dialog').open && !document.hidden) renderDeviceCertificate().catch(() => {}); },1000);
 $('#cancel').onclick = () => $('#confirm').close();
 document.querySelectorAll('.close-dialog').forEach(el => el.onclick = () => el.closest('dialog').close());
 document.addEventListener('keydown', event => { if (event.ctrlKey && event.key.toLowerCase() === 'k') { event.preventDefault(); switchView('history'); $('#search').focus(); } });

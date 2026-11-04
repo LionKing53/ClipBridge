@@ -18,11 +18,11 @@ export function checkPermissionResult(stdout) {
 }
 export async function requestNetworkPermission(root, entry, operation = 'trust') {
   assertProductionReady();
-  if (!['trust','cleanup'].includes(operation)) throw fail('Geçersiz izin işlemi.');
+  if (!['trust','certificate','cleanup'].includes(operation)) throw fail('Geçersiz izin işlemi.');
   const requestId = randomUUID();
   const requestPath = path.join(root, `network-request-${requestId}.json`);
   const resultPath = path.join(root, `network-result-${requestId}.json`);
-  await writeFile(requestPath, JSON.stringify({ operation, ...(operation === 'trust' ? { entry, key: networkKey(entry) } : {}), expiresAt: Date.now() + 180000 }), { flag: 'wx' });
+  await writeFile(requestPath, JSON.stringify({ operation, ...(operation !== 'cleanup' ? { entry, key: networkKey(entry) } : {}), expiresAt: Date.now() + 180000 }), { flag: 'wx' });
   try {
     const script = fileURLToPath(new URL('../scripts/request-network-trust.ps1', import.meta.url));
     const { stdout } = await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', script, '-RequestId', requestId, '-DataRoot', path.dirname(root), '-Operation', operation], { windowsHide: true, timeout: 200000, maxBuffer: 16384 });

@@ -1,7 +1,8 @@
 import path from 'node:path';
 import { readFile, writeFile, rename } from 'node:fs/promises';
 import { createLocalNetwork, prepareLocalNetwork, getLocalNetworks, readLocalCertificate } from './local-network.js';
-import { createNetworkManager } from './network-manager.js';
+import { createNetworkManager, requestNetworkPermission } from './network-manager.js';
+import { createDeviceCertificate } from './device-certificate.js';
 import { createOnboarding } from './onboarding.js';
 import { startCertificateBootstrap } from './certificate-bootstrap.js';
 import { networkKey } from './network-policy.js';
@@ -63,13 +64,28 @@ export async function createLocalServices(context, apiOptions, adapters) {
     if (!active[method]) throw Object.assign(new Error('Yerel ağ henüz hazırlanmadı.'), { statusCode: 409 });
     return active[method](...args);
   });
+  const deviceCertificate = await createDeviceCertificate({ context, status: () => active.status(), networkReader,
+    readCertificate: adapters?.readCertificate || (() => readLocalCertificate(root)),
+    startBootstrap: adapters?.startBootstrap || startCertificateBootstrap,
+    grantPermission: async network => {
+      checkpoint();
+      if (adapters) {
+        if (typeof adapters.grantCertificatePermission !== 'function') throw new Error('Explicit isolated certificate permission adapter required.');
+        return adapters.grantCertificatePermission(network);
+      }
+      // Do not call manager.trust here: that would mutate config and restart TLS.
+      return requestNetworkPermission(root, network, 'certificate');
+    }
+  });
   return {
+    deviceCertificate: { ...deviceCertificate, begin: track('certificate',deviceCertificate.begin), confirm: track('certificate',deviceCertificate.confirm), cancel: track('certificate',deviceCertificate.cancel) },
     setup: { ...setup, begin: track('setup', setup.begin), confirm: track('setup', setup.confirm), cancel: track('setup', setup.cancel) },
     status: () => ({ ...active.status(), canCleanupPermissions: !closed, networkOperation: operation ? { action: operation } : active.status().networkOperation }),
     handleSetup: (...args) => closed ? false : active.handleSetup(...args),
     inspectNetworks: invoke('inspectNetworks'), trustNetwork: invoke('trustNetwork'),
     removeNetwork: invoke('removeNetwork'),
     cleanupPermissions: track('cleanup', async () => {
+      await deviceCertificate.cancel();
       // This remains available even before activation. Never overlap setup/UAC.
       if (active.status().configured) return active.cleanupPermissions();
       await setup.cancel();
@@ -80,7 +96,7 @@ export async function createLocalServices(context, apiOptions, adapters) {
     }),
     close() {
       closed = true;
-      return closing ||= (async () => { await setup.close(); await Promise.allSettled([...pending]); await active.close(); })();
+      return closing ||= (async () => { await Promise.all([setup.close(),deviceCertificate.close()]); await Promise.allSettled([...pending]); await active.close(); })();
     }
   };
 }

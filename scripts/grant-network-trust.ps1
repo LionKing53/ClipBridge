@@ -1,8 +1,9 @@
 # Fixed, narrow helper. Never executes network names, paths or commands from the request.
-param([Parameter(Mandatory=$true)][ValidatePattern('^[a-fA-F0-9-]{36}$')][string]$RequestId, [Parameter(Mandatory=$true)][string]$DataRoot)
+param([Parameter(Mandatory=$true)][ValidatePattern('^[a-fA-F0-9-]{36}$')][string]$RequestId, [Parameter(Mandatory=$true)][string]$DataRoot, [ValidateSet('trust','certificate')][string]$Operation = 'trust')
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'source-guard.ps1')
 . (Join-Path $PSScriptRoot 'runtime-context.ps1')
+. (Join-Path $PSScriptRoot 'firewall-ownership.ps1')
 $binding = Get-ClipBridgeProductionBinding -DataRoot $DataRoot
 $appRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $installRoot = [IO.Path]::GetFullPath((Join-Path $appRoot '..'))
@@ -17,6 +18,7 @@ try {
     if (!([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)) { throw 'Administrator approval required.' }
     $request = Get-Content -LiteralPath $requestPath -Raw -Encoding UTF8 | ConvertFrom-Json
     $entry = $request.entry
+    if ($request.operation -cne $Operation) { throw 'Operation mismatch.' }
     $nowMs = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
     if ($request.key -notmatch '^[a-f0-9]{32}$' -or $request.expiresAt -lt $nowMs -or $request.expiresAt -gt ($nowMs + 180000)) { throw 'Expired or invalid operation.' }
     if ($entry.id -notmatch '^\{[a-fA-F0-9-]{36}\}$' -or !$entry.name -or [string]$entry.interfaceAlias -match '[\x00-\x1f*?\[\]]') { throw 'Invalid network selection.' }
@@ -27,10 +29,15 @@ try {
     if ([string]$adapter.InterfaceDescription -cne [string]$entry.interfaceDescription) { throw 'Adapter mismatch.' }
     $originalCategory = [string]$approvedProfile.NetworkCategory
     if ($originalCategory -notin @('Public','Private')) { throw 'Managed network cannot be changed.' }
+    if ($Operation -eq 'certificate') {
+        $config = Get-Content -LiteralPath (Join-Path $stateRoot 'config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+        if (!(Test-ClipBridgeCertificateNetwork $config $entry $approvedProfile)) { throw 'Certificate network is not currently approved and Private.' }
+    }
     $runtime = $binding.Runtime
     if (!(Test-Path -LiteralPath $runtime)) { throw 'Bundled runtime missing.' }
-    # One rule pair per exact network record; disconnected USB adapters are not required.
-    foreach ($spec in @(@{ Suffix='HTTPS'; Protocol='TCP'; Port=$binding.Context.ports.local }, @{ Suffix='mDNS'; Protocol='UDP'; Port=5353 })) {
+    # Certificate repair never changes existing HTTPS/mDNS rules or network trust.
+    $specs = if ($Operation -eq 'certificate') { @(@{ Suffix='Certificate'; Protocol='TCP'; Port=([int]$binding.Context.ports.local + 1) }) } else { @(@{ Suffix='HTTPS'; Protocol='TCP'; Port=$binding.Context.ports.local }, @{ Suffix='mDNS'; Protocol='UDP'; Port=5353 }) }
+    foreach ($spec in $specs) {
         $ruleName = 'ClipBridge-Network-' + $request.key + '-' + $spec.Suffix
         $existing = Get-NetFirewallRule -Name $ruleName -ErrorAction SilentlyContinue
         if ($existing) {
@@ -44,7 +51,10 @@ try {
     }
     $check = Get-NetConnectionProfile -InterfaceIndex $approvedProfile.InterfaceIndex
     if ([string]$check.InstanceID -ne [string]$entry.id -or [string]$check.Name -cne [string]$entry.name -or !(Test-Path -LiteralPath $requestPath) -or $request.expiresAt -lt [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()) { throw 'Network changed or operation expired.' }
-    Set-NetConnectionProfile -InterfaceIndex $approvedProfile.InterfaceIndex -NetworkCategory Private
+    if ($Operation -eq 'certificate') {
+        $config = Get-Content -LiteralPath (Join-Path $stateRoot 'config.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+        if (!(Test-ClipBridgeCertificateNetwork $config $entry $check)) { throw 'Approved Private network changed.' }
+    } else { Set-NetConnectionProfile -InterfaceIndex $approvedProfile.InterfaceIndex -NetworkCategory Private }
     [IO.File]::WriteAllText($resultPath, '{"ok":true}', (New-Object Text.UTF8Encoding($false)))
 } catch {
     foreach ($ruleName in $createdRules) { Get-NetFirewallRule -Name $ruleName -ErrorAction SilentlyContinue | Remove-NetFirewallRule -ErrorAction SilentlyContinue }

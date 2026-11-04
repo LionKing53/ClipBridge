@@ -1,5 +1,19 @@
 # Değişiklik kaydı
 
+## Unreleased — 2026-11-05
+
+- TR/EN Yeni cihaz bağla ekranı, mevcut CA'yı ilk kurulumdan sonra da geçici,
+  yalnız açık sertifika sunan HTTP QR'ıyla indirebilir. Parmak izi ve cihazda
+  elle tam güven onayı gerekir; HTTPS uyarısı atlatılmaz.
+- Mevcut TLS/kimlik/anahtar/ayarlar korunur. Ayrı certificate UAC işlemi yalnız
+  önceden güvenilen Private arayüzde TCP 32148 izni verir; ağ profilini değiştirmez.
+  İptal, süre dolması, kapanış, ağ değişimi ve izin temizliği ele alındı.
+- Bütün cihazlar halen ortak erişim anahtarını kullanır; cihaz kaydı ve tek cihaz
+  erişim iptali yoktur. EN/TR rehber bu sınırları ve kök güveninin etkisini açıklar.
+- 177/177 Windows testi ve Edge TR/EN UI geçti; kaynak/diff kontrolleri geçti.
+  Gerçek cihaz/Windows izin kabulü yapılmadı, kişisel kurulum ve eski paketler
+  değiştirilmedi; yeni EXE veya GitHub yayını yok. Yayımlanan 1.2.2'ye dahil değildir.
+
 ## 1.2.2-experimental.1 yayımlandı — 2026-10-15
 
 - 8b2c0dc tag kaynağıyla tek dosyalı ClipBridgeSetup.exe, eşleşen native/uygulama

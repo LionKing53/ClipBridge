@@ -12,8 +12,9 @@ test('first-run, permission cleanup and storage endpoints enforce auth/origin an
   const root = await mkdtemp(path.join(os.tmpdir(), 'ClipBridge-setup-api-'));
   t.after(() => rm(root, { recursive: true, force: true }));
   const history = await createHistory(root); const storage = await createStorage(root, history);
-  let cleaned = 0, begun = 0, confirmed = 0;
+  let cleaned = 0, begun = 0, confirmed = 0, certificateBegun = 0;
   const network = {
+    deviceCertificate:{status:()=>({phase:'certificate',available:true,downloadUrl:'http://example.invalid/certificate/synthetic.cer',expiresAt:Date.now()+120000,sharedAccessKey:true}),begin:async()=>{certificateBegun++;},confirm:async()=>{},cancel:async()=>{}},
     status: () => ({ state: 'ready', endpoint: 'https://clipbridge-1234abcd.local:32147/api/v1/clipboard' }),
     cleanupPermissions: async () => { cleaned++; return { ok: true }; },
     setup: {
@@ -28,11 +29,16 @@ test('first-run, permission cleanup and storage endpoints enforce auth/origin an
   t.after(async () => { server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
   const origin = `http://127.0.0.1:${server.address().port}`;
   const headers = { Authorization: 'Bearer ' + await readFile(path.join(root, 'desktop-token'), 'utf8') };
-  for (const route of ['setup/begin', 'setup/confirm', 'setup/cancel', 'networks/cleanup', 'storage/cleanup', 'storage/policy']) {
+  for (const route of ['device-certificate/begin','device-certificate/confirm','device-certificate/cancel','setup/begin', 'setup/confirm', 'setup/cancel', 'networks/cleanup', 'storage/cleanup', 'storage/policy']) {
     assert.equal((await fetch(origin + '/api/' + route, { method: 'POST', body: '{}' })).status, 401);
     assert.equal((await fetch(origin + '/api/' + route, { method: 'POST', headers: { ...headers, Origin: 'https://foreign.invalid' }, body: '{}' })).status, 403);
   }
   const post = (route, body) => fetch(origin + '/api/' + route, { method: 'POST', headers, body: JSON.stringify(body) });
+  assert.equal((await fetch(origin+'/api/device-certificate')).status,401);
+  assert.equal((await post('device-certificate/begin',{})).status,400);assert.equal(certificateBegun,0);
+  assert.equal((await post('device-certificate/begin',{confirmed:true})).status,200);assert.equal(certificateBegun,1);
+  const certificateResponse=await fetch(origin+'/api/device-certificate',{headers});const certificateText=await certificateResponse.text();
+  assert.equal(certificateResponse.status,200);assert.equal(certificateText.includes('synthetic-phone-key'),false);assert.equal(certificateText.includes('data:image/png'),true);
   assert.equal((await post('networks/cleanup', {})).status, 400); assert.equal(cleaned, 0);
   assert.equal((await post('networks/cleanup', { confirmed: true })).status, 200); assert.equal(cleaned, 1);
   assert.equal((await post('storage/cleanup', {})).status, 400);

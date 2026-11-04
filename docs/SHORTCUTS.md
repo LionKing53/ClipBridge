@@ -2,6 +2,66 @@
 
 [Setup guide](QUICKSTART.md) | [Türkçe](QUICKSTART.tr.md)
 
+## Another iPhone or iPad — unreleased source change
+
+After first setup, open Connection → **Connect another device** on a ready,
+previously trusted Private network. Approve the narrowly scoped Windows request,
+then scan the temporary QR with the new device. Unlike the existing HTTPS guide
+QR, this link downloads only the existing **public CA certificate over HTTP**.
+It expires after two minutes and never exposes clipboard data, an access key or
+a private key. Do not bypass HTTPS certificate warnings.
+
+Compare the downloaded certificate's SHA-256 fingerprint on the device against
+the desktop value **before trusting it**. Install the downloaded profile through
+Settings → General → VPN & Device Management, then enable full trust in General →
+About → Certificate Trust Settings. Root trust extends beyond this application.
+Enter the device fingerprint and confirm trust on the desktop. Completion records
+your confirmation, not a successful end-to-end test. Run both same-network Shortcuts
+on the device to verify transfers. iCloud-synced Shortcuts can be reused if their
+endpoint and access key still match. On iPad, AssistiveTouch is an optional trigger.
+
+All devices currently share the same Windows access key and clipboard. The CA is
+public server identity; installing it does not issue a device credential. There
+is no separate device registration or per-device revocation. Keep Shortcuts with
+the Bearer key private. A Tailscale VPN profile is not this local CA certificate.
+
+The temporary listener uses TCP 32148 alongside the existing HTTPS listener on
+32147; transfers and identity remain unchanged. The new firewall rule is scoped
+to the runtime executable, Private profile, approved interface and LocalSubnet.
+It does not change Windows network category. Cancel, timeout and shutdown close
+the listener; the owned rule remains until permission cleanup/removal. The legacy
+`/local-setup` HTTPS guide remains for already trusted devices. This source change
+is not in the published 1.2.2 installer or the owner's existing installation.
+
+## Yeni iPhone veya iPad — henüz yayımlanmamış kaynak değişikliği
+
+İlk kurulumdan sonra önceden güvenilen Özel ağda yerel bağlantı hazırken Bağlantı →
+**Yeni cihaz bağla** seçin. Dar kapsamlı Windows iznini onaylayıp geçici QR'ı yeni
+cihazla tarayın. Bu bağlantı mevcut HTTPS rehber QR'ından farklıdır: **yalnız mevcut
+açık CA sertifikasını HTTP üzerinden** indirir, iki dakika sonra kapanır. Pano,
+erişim anahtarı veya özel anahtar sunmaz. HTTPS sertifika uyarılarını atlatmayın.
+
+Güven vermeden önce cihazdaki sertifikanın SHA-256 parmak izini bilgisayardakiyle
+karşılaştırın. İndirilen profili Ayarlar → Genel → VPN ve Aygıt Yönetimi'nden yükleyin;
+Genel → Hakkında → Sertifika Güven Ayarları'ndan tam güveni etkinleştirin. Kök güveni
+yalnız bu uygulamayla sınırlı değildir. Cihazdaki parmak izini bilgisayarda girip
+güveni onaylayın. Bu, kullanıcı onayıdır; uçtan uca aktarım doğrulaması değildir.
+İki aynı-ağ kestirmesini cihazda deneyin. iCloud'dan gelen kestirmelerin adresi ve
+erişim anahtarı eşleşiyorsa tekrar kullanılabilir. iPad'de AssistiveTouch isteğe
+bağlı tetikleyicidir. Tailscale VPN profili bu yerel CA sertifikasının yerine geçmez.
+
+Şu anda bütün cihazlar aynı Windows erişim anahtarını ve panoyu paylaşır. Açık CA,
+sunucu kimliğidir; yüklenmesi cihaza ayrı anahtar vermez. Cihaz kaydı ve cihaz
+başına erişim iptali yoktur. Bearer anahtarı içeren kestirmeleri paylaşmayın.
+
+Geçici indirme TCP 32148'de çalışırken mevcut HTTPS 32147 çalışmaya devam eder;
+kimlik ve aktarımlar değişmez. İzin yalnız program, Private profil, onaylı arayüz
+ve LocalSubnet kapsamındadır; Windows ağ kategorisini değiştirmez. İptal, süre
+dolması ve kapanış dinleyiciyi kapatır; uygulamaya ait kural izin temizliğine veya
+kaldırmaya kadar kalır. Eski `/local-setup` HTTPS rehberi güven verilmiş cihazlar
+için korunur. Bu kaynak değişikliği yayımlanan 1.2.2 kurucusunda veya mevcut kişisel
+kurulumda henüz yoktur.
+
 ## English
 
 

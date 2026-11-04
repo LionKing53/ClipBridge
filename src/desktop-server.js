@@ -81,6 +81,20 @@ export async function createDesktopServer({ config, history, transfers, diagnost
       if (req.method === 'GET' && url.pathname === '/api/state') {
         return json(res, 200, { ...history.list(), preferences: preferences.get(), storage: storage ? await storage.summary() : null, setup: localNetwork?.setup?.status() || null, machine: system.hostname(), version: '1.2.1', network: await network(), localNetwork: localNetwork?.status() || { configured: false, state: 'not_configured' }, diagnostics: diagnostics().slice(-10), maxFileMB: 512 });
       }
+      if (url.pathname.startsWith('/api/device-certificate')) {
+        const controller = localNetwork?.deviceCertificate;
+        if (!controller) throw operationError('ERR_SETUP_REQUIRED');
+        if (req.method === 'GET' && url.pathname === '/api/device-certificate') {
+          const session = controller.status();
+          return json(res,200,{...session,qr:session.phase === 'certificate' && session.downloadUrl ? await QRCode.toDataURL(session.downloadUrl,{width:320,margin:2}) : null});
+        }
+        if (req.method === 'POST' && ['/api/device-certificate/begin','/api/device-certificate/confirm','/api/device-certificate/cancel'].includes(url.pathname)) {
+          const input = await body(req), action = url.pathname.split('/').pop();
+          if (input.confirmed !== true) { const failure = publicFailure({statusCode:400},undefined,preferences.get().language); return json(res,failure.status,failure.body); }
+          await controller[action](input); return json(res,200,{ok:true,...controller.status()});
+        }
+        const failure = publicFailure({statusCode:404},undefined,preferences.get().language); return json(res,failure.status,failure.body);
+      }
       if (url.pathname === '/api/setup' && req.method === 'GET') {
         if (!localNetwork?.setup) return json(res, 409, { error: 'Kurulum sihirbazı bu ortamda yok.' });
         const setup = localNetwork.setup.status();

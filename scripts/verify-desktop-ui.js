@@ -15,6 +15,7 @@ const root = await mkdtemp(path.join(os.tmpdir(), 'ClipBridge-ui-test-'));
 const history = await createHistory(root);
 const storage = await createStorage(root, history);
 let setupState = { available: false, phase: 'not_started', busy: false };
+let deviceState = {phase:'idle',available:true,busy:false,sharedAccessKey:true,phoneEndToEndVerified:false};
 let localState = { configured: true, state: 'ready', hostname: 'clipbridge-1234abcd.local', port: 32147, activeNetworkName: 'Demo Hotspot', allowedNetworks: [
   { key: 'a'.repeat(32), name: 'Ev ağı', connection: 'Ev ağı', active: false },
   { key: 'b'.repeat(32), name: 'Demo USB', connection: 'iPhone · USB paylaşımı', active: false },
@@ -22,6 +23,14 @@ let localState = { configured: true, state: 'ready', hostname: 'clipbridge-1234a
 ], connectedNetworks: [{ key: 'c'.repeat(32), name: 'Demo Hotspot', interfaceAlias: 'WLAN', address: '10.20.30.2', category: 'Private', trusted: true }, { key: 'd'.repeat(32), name: 'Yeni Ev <img src=x onerror=alert(1)>', interfaceAlias: 'Ethernet', address: '192.168.5.2', category: 'Public', trusted: false }] };
 let denyTrust = true;
 const server = await createDesktopServer({ system: createTestSystem(), config: { configPath: path.join(root, 'config.json'), token: 'isolated-test-token' }, history, storage, transfers: { getItem: async () => ({ type: 'text', content: 'Panodan eklenen test metni' }) }, localNetwork: {
+  deviceCertificate:{
+    status:()=>({...deviceState,phase:deviceState.expiresAt && deviceState.expiresAt<=Date.now()?'expired':deviceState.phase}),
+    begin:async ({confirmed})=>{assert.equal(confirmed,true);deviceState={...deviceState,phase:'certificate',downloadUrl:'http://192.168.50.2:32148/certificate/synthetic-only.cer',fingerprint:'AB:'.repeat(31)+'AB',expiresAt:Date.now()+120000};},
+    confirm:async ({fingerprintFromPhone,confirmedTrust})=>{
+      if(!confirmedTrust||fingerprintFromPhone!==deviceState.fingerprint)throw operationError('ERR_FINGERPRINT_MISMATCH');
+      deviceState={phase:'complete',available:true,busy:false,sharedAccessKey:true,phoneEndToEndVerified:false};
+    },cancel:async()=>{deviceState={phase:'idle',available:true,busy:false,sharedAccessKey:true,phoneEndToEndVerified:false};}
+  },
   setup: {
     status: () => setupState,
     networks: async () => [{ key: 'a'.repeat(32), name: 'Demo Setup <script>bad()</script>', interfaceAlias: 'WLAN', category: 'Private' }],
@@ -129,6 +138,26 @@ try {
   assert.equal(await page.evaluate(() => window.__copiedAddress), 'https://clipbridge-1234abcd.local:32147/api/v1/clipboard/kind');
   await page.locator('[data-copy-endpoint="health"]').click();
   assert.equal(await page.evaluate(() => window.__copiedAddress), 'https://clipbridge-1234abcd.local:32147/health');
+  await page.locator('#local-setup').click();
+  await page.locator('#device-certificate-dialog[open]').waitFor();
+  assert.ok((await page.locator('#device-certificate-dialog').textContent()).includes('aynı erişim anahtarını'));
+  await page.locator('#device-begin').click();
+  await page.locator('#device-download').waitFor({state:'visible'});
+  assert.ok((await page.locator('#device-url').textContent()).startsWith('http://'));
+  assert.equal((await page.locator('#device-certificate-dialog').textContent()).includes('isolated-test-token'),false);
+  await page.locator('#device-phone-fingerprint').fill('wrong');await page.locator('#device-trust').check();
+  await page.locator('#device-confirm').click();
+  await page.waitForFunction(()=>document.querySelector('#toast').textContent.toLowerCase().includes('parmak'));
+  assert.equal(deviceState.phase,'certificate');
+  deviceState.expiresAt=Date.now()-1;
+  await page.waitForFunction(()=>document.querySelector('#device-status').textContent.includes('süresi doldu'));
+  assert.equal(await page.locator('#device-qr').getAttribute('src'),null);
+  await page.locator('#device-begin').click();await page.locator('#device-download').waitFor({state:'visible'});
+  await page.locator('#device-phone-fingerprint').fill('AB:'.repeat(31)+'AB');await page.locator('#device-trust').check();
+  await page.locator('#device-confirm').click();
+  await page.waitForFunction(()=>document.querySelector('#device-status').textContent.includes('uçtan uca'));
+  assert.equal(deviceState.phoneEndToEndVerified,false);
+  await page.locator('#device-close').click();await page.locator('#device-certificate-dialog').waitFor({state:'hidden'});
   await page.evaluate(() => { document.querySelector('#toast').hidden = true; });
   await page.screenshot({ path: 'build/desktop-connection-dark.png', fullPage: true });
   await page.locator('#theme-toggle').click();
@@ -205,6 +234,15 @@ try {
   assert.equal(await page.locator('#setup-dialog').evaluate(el => el.scrollWidth > el.clientWidth),false);
   await page.screenshot({path:'build/desktop-setup-en.png',fullPage:true});
   await page.locator('#setup-dialog .close-dialog').click();
+  localState={configured:true,state:'ready'};await page.locator('#refresh').click();
+  await page.waitForFunction(()=>!document.querySelector('#local-setup').disabled);
+  await page.locator('#local-setup').click();
+  assert.ok((await page.locator('#device-certificate-dialog').textContent()).includes('Devices share one access key'));
+  await page.locator('#device-begin').click();await page.locator('#device-download').waitFor({state:'visible'});
+  assert.ok((await page.locator('#device-download').textContent()).includes('root trust is not limited'));
+  assert.equal(await page.locator('#device-certificate-dialog').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+  await page.screenshot({path:'build/device-certificate-en.png',fullPage:true});
+  await page.locator('#device-close').click();
   await page.locator('[data-view="settings"]').click();
   await page.screenshot({path:'build/desktop-settings-en.png',fullPage:true});
   await page.locator('#language-select').selectOption('tr');

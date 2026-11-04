@@ -1,4 +1,4 @@
-param([Parameter(Mandatory=$true)][ValidatePattern('^[a-fA-F0-9-]{36}$')][string]$RequestId, [Parameter(Mandatory=$true)][string]$DataRoot, [ValidateSet('trust','cleanup')][string]$Operation = 'trust')
+param([Parameter(Mandatory=$true)][ValidatePattern('^[a-fA-F0-9-]{36}$')][string]$RequestId, [Parameter(Mandatory=$true)][string]$DataRoot, [ValidateSet('trust','certificate','cleanup')][string]$Operation = 'trust')
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'source-guard.ps1')
 . (Join-Path $PSScriptRoot 'runtime-context.ps1')
@@ -7,7 +7,9 @@ $binding = Get-ClipBridgeProductionBinding -DataRoot $DataRoot
 $helper = if ($Operation -eq 'cleanup') { Join-Path $PSScriptRoot 'cleanup-network-permissions.ps1' } else { Join-Path $PSScriptRoot 'grant-network-trust.ps1' }
 $resultPath = Join-Path $binding.Context.dataRoot ('lan\network-result-' + $RequestId + '.json')
 try {
-    $process = Start-Process -FilePath 'powershell.exe' -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $helper + '"'), '-RequestId', $RequestId, '-DataRoot', ('"' + $binding.Context.dataRoot + '"')) -Verb RunAs -WindowStyle Hidden -Wait -PassThru
+    $arguments = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $helper + '"'), '-RequestId', $RequestId, '-DataRoot', ('"' + $binding.Context.dataRoot + '"'))
+    if ($Operation -ne 'cleanup') { $arguments += @('-Operation', $Operation) }
+    $process = Start-Process -FilePath 'powershell.exe' -ArgumentList $arguments -Verb RunAs -WindowStyle Hidden -Wait -PassThru
     if ($process.ExitCode -ne 0) { Write-Output '{"ok":false}'; exit 0 }
     Get-Content -LiteralPath $resultPath -Raw -Encoding UTF8 | Write-Output
 } catch {

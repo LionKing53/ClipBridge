@@ -32,3 +32,27 @@ test('PowerShell ownership predicate accepts only exact owned legacy/new rules',
   const result = await run('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', command], { env: { ...process.env, CLIPBRIDGE_TEST_SOURCE: sourceRoot }, windowsHide: true });
   assert.equal(result.stdout.trim(), 'ownership PASS');
 });
+
+test('certificate permission policy accepts only the exact already-approved Private profile and owned rule', {skip:process.platform!=='win32'},async()=>{
+  const command = `
+    $ErrorActionPreference='Stop'
+    . (Join-Path $env:CLIPBRIDGE_TEST_SOURCE 'scripts/firewall-ownership.ps1')
+    $entry=[pscustomobject]@{id='{11111111-1111-1111-1111-111111111111}';name='Demo';interfaceAlias='WLAN';interfaceDescription='Synthetic'}
+    $config=[pscustomobject]@{enabled=$true;setupPending=$false;trustedNetworks=@($entry)}
+    $networkProfile=[pscustomobject]@{InstanceID=$entry.id;Name=$entry.name;InterfaceAlias=$entry.interfaceAlias;NetworkCategory='Private'}
+    if(!(Test-ClipBridgeCertificateNetwork $config $entry $networkProfile)){throw 'Approved rejected'}
+    foreach($category in @('Public','DomainAuthenticated')){$networkProfile.NetworkCategory=$category;if(Test-ClipBridgeCertificateNetwork $config $entry $networkProfile){throw 'Unapproved category'}}
+    $networkProfile.NetworkCategory='Private';$config.enabled=$false;if(Test-ClipBridgeCertificateNetwork $config $entry $networkProfile){throw 'Disabled accepted'}
+    $config.enabled=$true;$config.setupPending=$true;if(Test-ClipBridgeCertificateNetwork $config $entry $networkProfile){throw 'Pending accepted'}
+    $config.setupPending=$false;$config.trustedNetworks=@();if(Test-ClipBridgeCertificateNetwork $config $entry $networkProfile){throw 'Untrusted accepted'}
+    $config.trustedNetworks=@($entry);$networkProfile.InterfaceAlias='Other';if(Test-ClipBridgeCertificateNetwork $config $entry $networkProfile){throw 'Wrong interface'}
+    $runtime=Join-Path $env:TEMP 'ClipBridge-synthetic-node.exe'
+    $rule=[pscustomobject]@{Name=('ClipBridge-Network-'+('a'*32)+'-Certificate');Group='ClipBridge'}
+    if(!(Test-ClipBridgeRuleOwnership $rule @($runtime) $runtime)){throw 'Owned certificate rule rejected'}
+    $rule.Group='Foreign';if(Test-ClipBridgeRuleOwnership $rule @($runtime) $runtime){throw 'Foreign rule accepted'}
+    $rule.Group='ClipBridge';$rule.Name='ClipBridge-Unknown-Certificate';if(Test-ClipBridgeRuleOwnership $rule @($runtime) $runtime){throw 'Broad rule accepted'}
+    Write-Output 'certificate-policy PASS'
+  `;
+  const result=await run('powershell.exe',['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-Command',command],{env:{...process.env,CLIPBRIDGE_TEST_SOURCE:sourceRoot},windowsHide:true});
+  assert.equal(result.stdout.trim(),'certificate-policy PASS');
+});

@@ -21,7 +21,7 @@
       <div class="endpoint-row"><div><strong><span data-i18n="m_e4190cc02438"></span></strong><p id="local-health-address" class="mono"></p></div><button class="secondary" data-copy-endpoint="health"><span data-i18n="m_7cb4cb3330de"></span></button></div>
       <p><span data-i18n="m_17acb942bc98"></span> <strong>content</strong> <span data-i18n="m_05c1a98fa4d9"></span></p>
     </details>
-    <div class="local-actions"><button class="primary" id="setup-wizard"><span data-i18n="m_fa2622f97dd5"></span></button><button class="secondary" id="pair-local"><span data-i18n="m_8dc8ca48ba53"></span></button><button class="secondary" id="local-setup"><span data-i18n="m_437ef7bea19a"></span></button></div>
+    <div class="local-actions"><button class="primary" id="setup-wizard"><span data-i18n="m_fa2622f97dd5"></span></button><button class="secondary" id="pair-local"><span data-i18n="m_8dc8ca48ba53"></span></button><button class="secondary" id="local-setup"><span data-i18n="device.connect"></span></button></div>
     <p id="local-help" class="muted"><span data-i18n="m_cd490bda51b1"></span></p>
     <p class="route-note"><span data-i18n="m_212491dfb986"></span></p>
   </article>
@@ -56,5 +56,17 @@
 <dialog id="pairing"><div class="dialog-top"><span class="eyebrow"><span data-i18n="m_b43ddb4a2361"></span></span><button class="icon-button close-dialog" data-i18n-aria-label="m_7b31a9fc4816">×</button></div><h2><span data-i18n="m_387dd0398e08"></span></h2><p><span data-i18n="m_484f026f6601"></span></p><img id="qr" data-i18n-alt="m_e74f6bc2278b"><p id="endpoint" class="mono"></p><p class="muted"><span data-i18n="m_b7d53c046376"></span></p></dialog>
 <dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-text"></p><div class="dialog-actions"><button class="secondary" id="cancel"><span data-i18n="m_39a8d28c1c6b"></span></button><button class="danger" id="confirm-ok"><span data-i18n="m_f698e9b40f9f"></span></button></div></dialog>
 <dialog id="setup-dialog"><div class="dialog-top"><span class="eyebrow"><span data-i18n="m_85ac45366c63"></span></span><button class="icon-button close-dialog" data-i18n-aria-label="m_7b31a9fc4816">×</button></div><h2><span data-i18n="m_67b83ed3ef2b"></span></h2><p id="setup-status" role="status"></p><section id="setup-select"><label for="setup-network"><span data-i18n="m_8630446c65ea"></span></label><select id="setup-network"></select><p><span data-i18n="m_af78c2e2d0da"></span></p><button class="primary" id="setup-begin"><span data-i18n="m_0f52b3f9fa46"></span></button></section><section id="setup-certificate" hidden><img id="setup-qr" class="local-qr" data-i18n-alt="m_48367cbd22ee"><p id="setup-url" class="mono"></p><p><span data-i18n="m_04a54dc0f8f1"></span></p><p><span data-i18n="m_3cd1fe5d5b82"></span></p><p id="setup-fingerprint" class="mono"></p><label for="setup-phone-fingerprint"><span data-i18n="m_3b3b9aec28b0"></span></label><input id="setup-phone-fingerprint" autocomplete="off" spellcheck="false" data-i18n-placeholder="m_c841b5d68b7b"><p><span data-i18n="m_4c8c5285c179"></span></p><label><input id="setup-trust" type="checkbox"> <span data-i18n="m_e7b8bb961100"></span></label><div class="dialog-actions"><button class="primary" id="setup-confirm"><span data-i18n="m_724ce4ecd9eb"></span></button></div></section><button class="secondary" id="setup-stop"><span data-i18n="m_e3757b4ab1ac"></span></button><p class="muted"><span data-i18n="m_e6400377a4ea"></span></p></dialog>
+<dialog id="device-certificate-dialog">
+  <h2 data-i18n="device.title"></h2><p data-i18n="device.intro"></p><p class="muted" data-i18n="device.shared"></p>
+  <p id="device-status" role="status"></p>
+  <section id="device-start"><p data-i18n="device.permission"></p><button class="primary" id="device-begin" data-i18n="device.begin"></button></section>
+  <section id="device-download" hidden>
+    <p data-i18n="device.download"></p><img id="device-qr" class="local-qr" data-i18n-alt="m_48367cbd22ee"><p id="device-url" class="mono"></p>
+    <p data-i18n="device.fingerprint"></p><p id="device-fingerprint" class="mono"></p>
+    <label for="device-phone-fingerprint" data-i18n="device.fingerprintInput"></label><input id="device-phone-fingerprint" autocomplete="off" spellcheck="false">
+    <label><input id="device-trust" type="checkbox"> <span data-i18n="device.trust"></span></label>
+    <button class="primary" id="device-confirm" data-i18n="device.confirm"></button>
+  </section><button class="secondary" id="device-close" data-i18n="device.close"></button>
+</dialog>
 <div id="toast" role="status" hidden></div>
 </body></html>
