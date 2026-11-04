@@ -2,6 +2,11 @@
 
 ## Yayımlanmamış — ek cihaz sertifika QR'ı — 2026-11-05
 
+- Uygulama/test/rehber kaynak commit'i `1c251a0`; bu bölümün sonraki kayıt commit'i
+  yalnız teslim kaydını tamamlar. Kişisel kurulumun önceki sürümü korunmuştur.
+- `1c251a0` dahil erişilebilir geçmiş taraması: 58 commit, 742 blob, 58 metadata,
+  13 görsel; özel terim kontrolü dahil bulgu yok. Sezgisel kapıdır, eksiksiz güvenlik
+  veya gizlilik garantisi değildir; sonraki kayıt commit'i yalnız bu iki belgeyi ekler.
 - Başlangıç kaynak commit'i `9e8d013`, çalışma ağacı temizdi; geliştirme kilidiyle
   kaynak değişikliği yapıldı. Bağlantı ekranındaki Yeni cihaz bağla / Connect another
   device, ilk kurulum sonrasında mevcut açık CA için ayrı indirme oturumu açar.

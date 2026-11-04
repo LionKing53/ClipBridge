@@ -2,6 +2,9 @@
 
 ## Unreleased — 2026-11-05
 
+- Kaynak commit'i `1c251a0`; kişisel kuruluma uygulanmadı.
+- Bu kaynak dahil geçmiş kapısı 58 commit / 742 blob / 13 görselde bulgusuz geçti;
+  sezgisel tarama, eksiksiz gizlilik incelemesinin yerine geçmez.
 - TR/EN Yeni cihaz bağla ekranı, mevcut CA'yı ilk kurulumdan sonra da geçici,
   yalnız açık sertifika sunan HTTP QR'ıyla indirebilir. Parmak izi ve cihazda
   elle tam güven onayı gerekir; HTTPS uyarısı atlatılmaz.
