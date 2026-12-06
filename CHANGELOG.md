@@ -5,6 +5,9 @@
 - Windows codec desteği varsa iPad'den gelen HEIC/HEIF pano görselleri otomatik
   olarak PNG'ye çevrilip kaydedilir ve panoya yazılır. Yerel ağ ve Tailscale aynı
   dönüşümü kullanır. Windows'ta sentetik gerçek dönüşüm ve 178/178 test geçti.
+- `49a2360` kişisel kuruluma iki program dosyasıyla uygulandı. Özel yedek,
+  korunan veri özetleri, kurulu dönüşüm ve yeniden başlatma kontrolü geçti.
+  Gerçek iPad aktarımı henüz denenmedi.
 
 ## Kişisel kurulum — 2026-11-05
 

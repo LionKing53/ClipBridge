@@ -9,6 +9,12 @@
   codec'lerine bağlıdır. Dönüşüm 20 saniye, 40 milyon piksel ve 64 MiB çıktıyla sınırlıdır.
 - Windows'ta sentetik HEIC ile gerçek PNG dönüşümü ve bozuk giriş reddi doğrulandı.
   178/178 kaynak testi ve kaynak kapısı geçti. Gerçek Goodnotes aktarım kabulü ayrı.
+- Kaynak `49a2360`; kişisel eski kurulumda iki dosyalık uyumluluk yaması uygulandı.
+  2.307 dosyalık özel yedek doğrulandı, 108 korunan veri dosyasının özeti değişmedi.
+  Yalıtılmış legacy multipart POST gerçek HEIC'i PNG olarak kaydedip sahte pano
+  yazıcısına verdi. Yeniden başlatma sonrası kurulu dosya özetleri, sentetik Windows
+  dönüşümü ve uygulama sağlık kontrolü geçti. Yalnız program geri alma hazır.
+  Gerçek iPad ve gerçek pano kabulü yapılmadı. Makine kaydı Git dışında.
 
 ## Kişisel kurulum — sertifika QR uyumluluk yaması — 2026-11-05
 
