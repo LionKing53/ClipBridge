@@ -7,12 +7,12 @@ ClipBridge is a Windows–iPhone clipboard bridge. Run an Apple Shortcut to send
 receive an item, then keep working on your other device. Use **local HTTPS on a
 trusted network**, without Tailscale, or separate **Tailscale Shortcuts** remotely.
 
-> **Version 1.2.2 · Single-file experimental pre-release**
+> **Version 1.2.3 · Single-file experimental pre-release**
 >
-> [Download ClipBridgeSetup.exe](https://github.com/LionKing53/ClipBridge/releases/download/v1.2.2-experimental.1/ClipBridgeSetup.exe)
-> and verify it against [SHA256SUMS.txt](https://github.com/LionKing53/ClipBridge/releases/download/v1.2.2-experimental.1/SHA256SUMS.txt).
+> [Download ClipBridgeSetup.exe](https://github.com/LionKing53/ClipBridge/releases/download/v1.2.3-experimental.1/ClipBridgeSetup.exe)
+> and verify it against [SHA256SUMS.txt](https://github.com/LionKing53/ClipBridge/releases/download/v1.2.3-experimental.1/SHA256SUMS.txt).
 > The installer contains its payload: **no ZIP extraction or adjacent folder needed**.
-> [Source download and optional ZIP](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.2-experimental.1).
+> [Source download and optional ZIP](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.3-experimental.1).
 > This is **not a stable release**. The source-built installer
 > has **not been tested on clean Windows or with a real iPhone transfer**.
 > The libvips source rebuild and Windows DLL compatibility checks have passed.
@@ -38,6 +38,7 @@ They do not constitute a clean Windows/iPhone acceptance test.*
 | Feature | How it works |
 | --- | --- |
 | **Text, photos and files** | Transfer in both directions using Apple Shortcuts |
+| **iPad HEIC/HEIF images** | Incoming images become PNG before storage/clipboard; requires a suitable installed Windows HEIF codec |
 | **Local HTTPS** | Connect on approved home, Ethernet or personal hotspot networks; no Tailscale required |
 | **Remote access** | Use separate, optional Tailscale send/receive Shortcuts |
 | **Desktop history** | Revisit transfers, add favorites and search filenames or text previews |
@@ -49,6 +50,21 @@ They do not constitute a clean Windows/iPhone acceptance test.*
 There is **no automatic iPhone clipboard synchronization or automatic
 local/Tailscale switching**. You choose and run the Shortcut. Back Tap is an
 optional iPhone setting for triggering it.
+
+Goodnotes and iPad **Copy and Delete** images use the existing send Shortcut;
+no Goodnotes-specific Shortcut is required. HEIC conversion uses the same path
+for local HTTPS and Tailscale. JPEG/PNG, text and documents keep their existing
+flow. Conversion depends on Windows codecs and is bounded to 20 seconds,
+40 million pixels and 64 MiB PNG output; codec availability varies by computer.
+
+After first setup, **Connect another device** offers a temporary QR for the
+existing **public CA certificate only**. It does not carry the access key or
+register a device. Compare the fingerprint and manually enable certificate trust
+on the phone/tablet, then configure the existing send/receive Shortcuts. All
+devices still share the access key. Windows may request a narrow permission on
+TCP 32148 for an already trusted Private network; this action does not change
+the network category or restart local HTTPS. Real-device QR/permission acceptance
+and clean Windows/iPad setup are still pending.
 
 ## How the connection works
 
@@ -75,13 +91,13 @@ the Windows listener is ready; it does not verify phone connectivity.
 
 ## Setup, in four steps
 
-For the new 1.2.2 delivery, download `ClipBridgeSetup.exe` and verify it against
-its paired `SHA256SUMS.txt`. The matching `ClipBridge-1.2.2-sources.zip` must be
+For the new 1.2.3 delivery, download `ClipBridgeSetup.exe` and verify it against
+its paired `SHA256SUMS.txt`. The matching `ClipBridge-1.2.3-sources.zip` must be
 available at the same location for rebuilding; you do not need to open it to
 install. The installer is unsigned and real-device acceptance is pending.
-Use the [1.2.2 experimental release](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.2-experimental.1).
+Use the [1.2.3 experimental release](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.3-experimental.1).
 
-1. **Install on a clean Windows x64 computer.** The 1.2.2 download is a
+1. **Install on a clean Windows x64 computer.** The 1.2.3 download is a
    standalone `ClipBridgeSetup.exe`; no ZIP extraction or adjacent payload is
    needed. Run it as a normal user. The published 1.2.1 ZIP still requires its
    original external payload and is not silently replaced by this source change.
@@ -158,7 +174,7 @@ See [architecture](docs/ARCHITECTURE.md), [native build](docs/NATIVE-BUILD.md),
 [source delivery](docs/DISTRIBUTION-SOURCES.md) and [screenshots](docs/SCREENSHOTS.md).
 The source guard intentionally blocks production startup; do not remove it.
 
-Version 1.2.2 embeds the verified payload and licenses in one Setup EXE. Optional
+Version 1.2.3 embeds the verified payload and licenses in one Setup EXE. Optional
 convenience ZIPs contain that EXE and EN/TR guides, not an external payload.
 The matching source ZIP is a separate download for rebuilding, not
 an installation step. The EXE and source ZIP must be delivered together with their hashes

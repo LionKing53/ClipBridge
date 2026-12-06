@@ -1,16 +1,16 @@
-# ClipBridge 1.2.2 — tek EXE kurulum / özel kabul rehberi
+# ClipBridge 1.2.3 — tek EXE kurulum / özel kabul rehberi
 
 [English setup guide](QUICKSTART.md)
 
-**1.2.2 tek EXE deneysel ön sürüm; kararlı sürüm değildir.**
-[İndirmeler](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.2-experimental.1):
+**1.2.3 tek EXE deneysel ön sürüm; kararlı sürüm değildir.**
+[İndirmeler](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.3-experimental.1):
 ClipBridgeSetup.exe, eşleşen kaynak ZIP'i, SHA256SUMS.txt ve isteğe bağlı
 EXE/rehber ZIP'i. EXE yanında payload gerektirmez; tek başına kullanılır.
 Türkçe/English: **Ayarlar → Dil**; tercih yeniden açılışta korunur.
 Gerçek temiz Windows/iPhone kurulum/aktarım/kaldırma kabulü yapılmadı.
 Native kaynak derleme ve Windows DLL kontrolü geçti; cihaz kabulünün yerine geçmez.
 Kurucu imzasızdır. Beklenmedik güvenlik uyarısında korumaları kapatmayın;
-Yeni 1.2.2 kurucuda EXE'nin hash'ini SHA256SUMS.txt ile karşılaştırın; tek başına
+Yeni 1.2.3 kurucuda EXE'nin hash'ini SHA256SUMS.txt ile karşılaştırın; tek başına
 çalıştırılır. Eski 1.2.1 yayımlanmış ZIP hâlâ yanında payload gerektirir.
 
 ## Türkçe — hazırlık ve kurulum
@@ -21,7 +21,7 @@ Yeni 1.2.2 kurucuda EXE'nin hash'ini SHA256SUMS.txt ile karşılaştırın; tek 
    sürdüğü anlamına gelmez; işletim sisteminizi güncel ve destekli tutun.
    Yönlendirilmiş kullanıcı profilleri ilk pakette desteklenmez.
 2. Yeni tek dosyalı **ClipBridgeSetup.exe** kurucusunu indirin ve hash'ini doğrulayın.
-   1.2.2 sürümü payload'ı içerir; yanında klasör tutmak veya ZIP çıkarmak gerekmez.
+   1.2.3 sürümü payload'ı içerir; yanında klasör tutmak veya ZIP çıkarmak gerekmez.
 3. `ClipBridgeSetup.exe` dosyasını normal kullanıcı olarak açın; **Yönetici olarak
    çalıştır** kullanmayın. Gerekirse kurucunun WebView2 düğmesiyle Microsoft'un
    resmi sayfasından x64 Evergreen Runtime kurup kurucuyu yeniden açın. Node

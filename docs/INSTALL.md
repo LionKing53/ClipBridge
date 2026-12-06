@@ -1,6 +1,15 @@
 # ClipBridge — start here
 
-**1.2.2 single-file experimental installer. Clean Windows/iPhone installation and transfer
+Incoming iPad HEIC/HEIF images are converted to PNG on local HTTPS and Tailscale
+when a compatible Windows HEIF codec is installed. No separate Goodnotes Shortcut
+is needed. Missing codec support can prevent conversion; JPEG/PNG/text/documents
+keep their existing path. Personal-device success is not clean-installer acceptance.
+For another device after setup, use **Connect another device** to download the
+existing public CA through a temporary QR. Verify its fingerprint and manually
+enable trust. The QR does not contain the access key; all devices share the key.
+Real new-device QR/Windows permission acceptance remains pending.
+
+**1.2.3 single-file experimental installer. Clean Windows/iPhone installation and transfer
 acceptance have not been completed. Setup is unsigned; this is not a stable release.**
 
 1. Use a clean Windows x64 computer/account (Windows 11 or Windows 10 build
@@ -48,7 +57,7 @@ Automatic updates, production rollback and legacy migration are not included.
 
 Licenses and source-package identity are embedded and installed in
 `%LOCALAPPDATA%/Programs/ClipBridge/licenses`. The matching
-`ClipBridge-1.2.2-sources.zip` must be offered alongside the EXE at the same download
+`ClipBridge-1.2.3-sources.zip` must be offered alongside the EXE at the same download
 location; it is for rebuilding, not a prerequisite to start setup. For problems,
 use the [troubleshooting guide](https://github.com/LionKing53/ClipBridge/blob/main/docs/TROUBLESHOOTING.md)
 and report the version, hash and sanitized error code, without personal content.

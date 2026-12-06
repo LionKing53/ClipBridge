@@ -1,5 +1,21 @@
 # Third-party notices and distribution review
 
+## 1.2.3 packaging dependency review — 2026-12-06
+
+The release keeps the pinned sharp/libvips/native source and runtime inputs.
+Windows WIC HEIF codecs are discovered on the user's system; no HEIF extension,
+codec installer, Pillow, pillow-heif or synthetic-fixture tooling is distributed.
+
+The scoped readdir-glob override pins minimatch 11.0.10 to address current npm
+advisories. Its new @isaacs/nonrecursive-glob-match 1.1.0 dependency and minimatch
+use BlueOak-1.0.0, already present in the earlier minimatch distribution. Their
+complete original license files are collected from the exact installed versions
+into the sealed dependency notices and remain in their npm packages. Native
+source archives/patches and rebuild/recombination instructions remain required.
+Production npm audit reports zero known issues after the pin; it is not a full
+native security audit or legal warranty. Final binary/source identity is reviewed
+separately before publication.
+
 ## Current engineering review — 2026-10-10
 
 The Windows x64 libvips 8.18.7 source rebuild completed in the pinned MXE

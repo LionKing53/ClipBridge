@@ -1,16 +1,16 @@
 # Setup and iPhone pairing
-**Version 1.2.2 · standalone experimental pre-release, not stable**
+**Version 1.2.3 · standalone experimental pre-release, not stable**
 
 [Back to README](../README.md) · [Türkçe kurulum rehberi](QUICKSTART.tr.md)
 
-> **Testing is pending.** Download the [1.2.2 standalone experimental installer](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.2-experimental.1).
+> **Testing is pending.** Download the [1.2.3 standalone experimental installer](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.3-experimental.1).
 > The [previous 1.2.1 release](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.1-experimental.1) remains unchanged.
 > The source-built setup has not been tested on clean Windows or with a real
 > iPhone transfer. The libvips source rebuild and Windows DLL checks have passed;
 > this guide describes the intended device acceptance flow, not completed
 > installation/phone-test evidence.
 
-Version **1.2.2** supports **English / Türkçe**. Choose **Settings → Language →
+Version **1.2.3** supports **English / Türkçe**. Choose **Settings → Language →
 English** (or **Ayarlar → Dil → English**). The choice survives reopening.
 The screenshots show the real English interface with synthetic data.
 ## The setup path
@@ -39,7 +39,7 @@ Use a separate computer with **no existing ClipBridge or PanoKopru program/data*
 
 1. Verify the package's SHA-256 against its delivery record. Setup is unsigned.
    Do not disable security protections to get past an unexpected warning.
-2. Download **ClipBridgeSetup.exe** and verify its SHA-256. Version 1.2.2 embeds
+2. Download **ClipBridgeSetup.exe** and verify its SHA-256. Version 1.2.3 embeds
    the complete verified payload; run the EXE directly without any adjacent
    files or ZIP extraction. The old 1.2.1 download remains ZIP + external payload.
 

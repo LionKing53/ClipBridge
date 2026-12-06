@@ -1,6 +1,6 @@
 {
   "name": "clipbridge",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "private": true,
   "license": "GPL-3.0-or-later",
   "description": "ClipBridge - Shortcut-triggered iPhone and Windows clipboard bridge (development baseline)",
@@ -36,5 +36,10 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "readdir-glob": {
+      "minimatch": "11.0.10"
+    }
   }
 }

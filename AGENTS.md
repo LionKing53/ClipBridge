@@ -128,6 +128,19 @@ guard removal, unguarded packaging or personal-machine acceptance.
 
 ## Deployment/release gates
 
+### HEIC and additional-device QR prerelease — owner request 2026-12-06
+
+The owner authorizes this publication conversation to compare local/remote Git,
+review commits 49a2360 and 1c251a0, prepare version 1.2.3 and publish a NEW
+v1.2.3-experimental.1 if available. Build standalone Setup, matching source ZIP
+and checksums from one reviewed clean commit. Preserve all prior releases/assets
+and personal data/installations. Update vulnerable packaging dependencies only
+within this reviewed release scope, retaining licenses and isolated tests.
+Windows WIC conversion tests may process newly generated synthetic HEIC bytes;
+no real clipboard, certificates, UAC/firewall or installer execution is authorized.
+Document codec dependence and the shared-key/manual trust model in EN/TR notes.
+Personal Goodnotes/iPad reports are not clean-installer or real new-QR acceptance.
+
 ### Personal certificate-QR compatibility patch — owner request 2026-11-05
 
 The owner separately authorizes applying the tested additional-device QR fix to

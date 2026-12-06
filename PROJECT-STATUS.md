@@ -1,5 +1,30 @@
 # ClipBridge — proje durumu
 
+## 1.2.3 deneysel yayın hazırlığı — 2026-12-06
+
+- Kullanıcı LionKing53/ClipBridge yayın işini açıkça onayladı. Başlangıç HEAD
+  9914fae, ağaç temiz, lock yok. Yetkili fetch sonrası güncel uzak main 9e8d013;
+  yerel main tam altı commit önde, geride commit yok. v1.2.3-experimental.1 boş.
+- 49a2360 HEIC/HEIF normalizasyonu ve 1c251a0 ek cihaz public-CA oturumu koddan
+  incelendi. İki aktarım yolu ortak dönüşümü kullanır; QR anahtar taşımaz,
+  mevcut CA/TLS/ortak anahtar korunur. QR/Windows izin gerçek cihaz kabulü yoktur.
+- Paket/native metadata 1.2.3'e güncellendi. İlk production audit minimatch
+  nedeniyle iki moderate advisory zinciri bildirdi; readdir-glob için minimatch
+  11.0.10 sabitlendi (11.0.8 denemesi ek low advisory nedeniyle kullanılmadı).
+  Son audit sıfır bilinen bulgu; native/toolchain lock değişmedi. Yeni BlueOak
+  bağımlılık lisansları paket bildirimlerine dahil edilir, fixture araçları edilmez.
+- Windows 178/178 test, sıfır atlama ve Edge UI geçti. Yeni 16x12 sentetik HEIC
+  ile gerçek Windows WIC -> PNG ve bozuk giriş reddi tekrar geçti; clipboard yok.
+  Sentetik görsel araçları resmi wheel hash'i doğrulanmış, ayrı ignored build
+  dizinindedir; ilk DLL arama yolu hazırlık hatası düzeltilince kontrol geçti.
+- README ve EN/TR rehberler codec şartını, ortak anahtar/manuel trust modelini ve
+  yeni sürümü açıklar. Goodnotes iki yol ve iPad Kopyala/Sil aktarımı kullanıcı
+  tarafından kişisel kurulumda bildirilmiştir; burada özel kayıtlar okunmadı.
+  Bunlar yeni kurucunun temiz Windows/iPad veya yeni cihaz QR/UAC kabulü değildir.
+- Yeni EXE/source ZIP/checksum tek temiz yayın commit'inden üretilecek. Önceki
+  release/asset'ler ve kişisel kurulum/veriler değişmez. Kurucu/app çalıştırılmaz;
+  hash/history/privacy/license kapıları geçtikten sonra yeni prerelease açılır.
+
 ## Yayımlanmamış — Goodnotes HEIC aktarımı — 2026-12-06
 
 - Kullanıcı, iPad'deki mevcut kestirmelerden gelen HEIC görsellerin Windows'ta

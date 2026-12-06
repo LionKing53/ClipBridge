@@ -1,6 +1,14 @@
 # ClipBridge — ilk okuyun
 
-**1.2.2 tek dosyalı deneysel kurucu. Temiz Windows/iPhone kurulum ve aktarım kabulü
+Gelen HEIC/HEIF görseller, uygun Windows HEIF codec'i kuruluysa Aynı Ağ ve Tailscale
+yolunda PNG'ye dönüşür. Goodnotes için ayrı kestirme gerekmez. Codec yoksa dönüşüm
+başarısız olabilir; JPEG/PNG/metin/belgeler mevcut yolu kullanır. Kişisel aktarım
+başarısı temiz kurucu kabulü değildir. Ek cihaz için **Yeni cihaz bağla** üzerinden
+mevcut açık CA'nın süreli QR'ını açın; parmak izini doğrulayıp cihazda elle güven verin.
+QR erişim anahtarı taşımaz; cihazlar ortak anahtarı kullanır. Gerçek yeni cihaz QR/
+Windows izin kabulü henüz yapılmadı.
+
+**1.2.3 tek dosyalı deneysel kurucu. Temiz Windows/iPhone kurulum ve aktarım kabulü
 tamamlanmadı. Kurucu imzasızdır; kararlı sürüm değildir.**
 
 1. Temiz Windows x64 bilgisayar/hesap kullanın: güncel ve desteklenen Windows 11
@@ -46,6 +54,6 @@ Otomatik güncelleme, üretim geri alma ve eski veri göçü dahil değildir.
 
 Lisanslar ve eşleşen kaynak kimliği EXE'ye gömülüdür; kurulumdan sonra
 `%LOCALAPPDATA%/Programs/ClipBridge/licenses` altındadır.
-`ClipBridge-1.2.2-sources.zip` EXE ile aynı indirme yerinde sunulmalıdır;
+`ClipBridge-1.2.3-sources.zip` EXE ile aynı indirme yerinde sunulmalıdır;
 yeniden derlemek içindir, kurucuyu başlatmak için gerekmez. Sorunda sürüm/hash ve
 hassas bilgi içermeyen hata kodunu bildirin; [sorun giderme](https://github.com/LionKing53/ClipBridge/blob/main/docs/TROUBLESHOOTING.md).

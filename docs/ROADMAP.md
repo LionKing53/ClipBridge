@@ -1,5 +1,12 @@
 # Geliştirme ve yayın kapıları
 
+2026-12-06: v1.2.3-experimental.1 kullanıcı onayıyla hazırlanıyor. HEIC/HEIF
+Windows codec desteği varsa PNG'ye çevrilir; ek cihaz QR'ı mevcut public CA'yı
+süreli sunar. 178/178 test, Edge UI, sentetik gerçek WIC dönüşümü geçti; npm
+production audit bağımlılık sabitlemesi sonrası sıfır. Tek temiz commit'ten yeni
+EXE/kaynak/checksum üretimi ve yayın kapıları sürüyor. Eski sürümler/kişisel
+kurulum değişmez; temiz Windows/iPad ve gerçek QR/Windows izin kabulü bekler.
+
 2026-11-05 kişisel aktarım: kullanıcı onayıyla QR düzeltmesinin eski kurulum için
 16 dosyalık yaması uygulandı; 2.256 dosya özel yedek doğrulaması ve 71 veri dosyası
 koruma kontrolü geçti. Native/runtime değişmedi. 177/177 test, Edge TR/EN, uyarlanmış

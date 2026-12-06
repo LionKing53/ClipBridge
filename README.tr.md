@@ -6,10 +6,10 @@ ve verileri yalnız isim değişikliği için sıfırlanmaz veya taşınmaz.
 
 [English README](README.md) | [Kurulum](docs/QUICKSTART.tr.md)
 
-**1.2.2 tek EXE deneysel ön sürüm; kararlı sürüm değildir.**
-[ClipBridgeSetup.exe indir](https://github.com/LionKing53/ClipBridge/releases/download/v1.2.2-experimental.1/ClipBridgeSetup.exe).
+**1.2.3 tek EXE deneysel ön sürüm; kararlı sürüm değildir.**
+[ClipBridgeSetup.exe indir](https://github.com/LionKing53/ClipBridge/releases/download/v1.2.3-experimental.1/ClipBridgeSetup.exe).
 Payload EXE içindedir; ZIP çıkarma veya yanında klasör tutma gerekmez.
-[Kaynak ZIP'i, isteğe bağlı kullanıcı ZIP'i ve SHA256SUMS.txt](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.2-experimental.1)
+[Kaynak ZIP'i, isteğe bağlı kullanıcı ZIP'i ve SHA256SUMS.txt](https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.3-experimental.1)
 aynı sayfadadır. Kurucu imzasızdır; hash'ini doğrulayın.
 Eski 1.2.1 yayını kendi ZIP + payload düzenini korur.
 Yeni kurucunun **temiz Windows kurulumu ve gerçek iPhone ile aktarımı henüz
@@ -41,7 +41,19 @@ Kişisel veriler ve bağımlılık/çalışma zamanı kopyaları alınmamıştı
 
 ## Kurulum
 
-Yeni 1.2.2 adayı tek dosyalı `ClipBridgeSetup.exe` kurucusudur; ZIP çıkarmak veya
+1.2.3, gelen HEIC/HEIF görselleri kayıt ve pano yazımından önce PNG'ye dönüştürür;
+uygun Windows HEIF codec'i gerekir. Aynı Ağ/Tailscale aynı yolu kullanır; Goodnotes
+için ayrı kestirme gerekmez. JPEG/PNG, metin ve belgeler mevcut akıştadır. Dönüşüm
+20 saniye, 40 milyon piksel ve 64 MiB PNG çıktısıyla sınırlıdır.
+
+İlk kurulumdan sonra **Yeni cihaz bağla** mevcut açık CA için süreli QR sunar;
+QR erişim anahtarı taşımaz. Cihazda parmak izini doğrulayıp elle güven vermek gerekir.
+Cihaz başına anahtar eklenmedi; ortak anahtar modeli sürer. Güvenilen Özel ağda
+ayrı TCP 32148 izni yönetici onayı isteyebilir; ağ profili ve mevcut TLS değişmez.
+Kişisel Goodnotes aktarım başarısı yeni kurucunun veya yeni QR'ın gerçek cihaz/
+Windows izin kabulü değildir; temiz Windows/iPad kurulumu ve QR kabulü bekler.
+
+Yeni 1.2.3 adayı tek dosyalı `ClipBridgeSetup.exe` kurucusudur; ZIP çıkarmak veya
 yanında payload klasörü tutmak gerekmez. Yayımlanmış eski 1.2.1 ZIP'i hâlâ özgün
 payload'ını gerektirir; eski paket bu kaynak değişikliğiyle değiştirilmez.
 Kurucu mevcut program/verinin

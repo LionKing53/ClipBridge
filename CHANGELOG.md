@@ -1,5 +1,16 @@
 # Değişiklik kaydı
 
+## 1.2.3-experimental.1 hazırlığı — 2026-12-06
+
+- 49a2360 HEIC/HEIF -> PNG ve 1c251a0 ek cihaz sertifika QR'ı için yeni tek EXE
+  yayın hazırlığı. Windows codec şartı ve temiz cihaz/QR kabulünün beklediği
+  EN/TR belgelerde açıklandı; kişisel kurulum başarıları ayrı tutuldu.
+- Metadata 1.2.3. Güncel npm advisories için yalnız readdir-glob/minimatch
+  zinciri 11.0.10'a sabitlendi; yeni BlueOak license metinleri korunur. Native
+  lock/sürümler aynı. Production audit sıfır, 178/178 Windows testi ve Edge UI geçti.
+- Sentetik HEIC gerçek Windows dönüşümü/bozuk giriş reddi yeniden doğrulandı;
+  kişisel pano/veri kullanılmadı. Eski indirmeler korunur, kurucu çalıştırılmaz.
+
 ## Unreleased — 2026-12-06
 
 - Windows codec desteği varsa iPad'den gelen HEIC/HEIF pano görselleri otomatik
