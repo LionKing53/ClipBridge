@@ -1,5 +1,50 @@
 # ClipBridge — proje durumu
 
+## 1.2.3-experimental.1 yayımlandı — 2026-12-06
+
+- Yayın: https://github.com/LionKing53/ClipBridge/releases/tag/v1.2.3-experimental.1
+  Tag ve tüm yeni paketlerin kaynak commit'i
+  `638636b25274acfbc8c360a4a42b0a903dfcbde8`. İlk altı yerel commit + sürüm/
+  güvenlik/belge hazırlığı GitHub'a aktarıldı. Sonraki kayıt commit'i artifact
+  hash'lerini veya tag'i değiştirmez. Prerelease=true; kararlı sürüm değildir.
+- Çıktı: `build/candidate-4f2feeba-36fc-4ae9-ae05-f54fc8e92cb1`.
+  EXE 52.668.416 bayt, SHA-256
+  `4b5942f31d1bd3f8e93ace4c7273ca93aaa184e7a4b89c21cd186174adc5fb0f`.
+  ClipBridge-1.2.3-sources.zip 423.657.463 bayt, SHA-256
+  `434e0719554b10908a6234e2c613ab934214893e3297ebb9effbcb51b0e37093`.
+  Optional ClipBridge-1.2.3-win-x64-experimental.zip 52.198.582 bayt, SHA-256
+  `3dc1e9320a3923ee8ed690e715cf81f0069896fa7d4b86360388a48360ebc2eb`.
+  SHA256SUMS.txt 289 bayt, kendi SHA-256 değeri
+  `75d95fa0cf4a822b1f02c47bfda72e3ed70fbce598f50a39bec09c1c82b34554`.
+- Dört dosya draft'a birlikte yüklenip server digest/size doğrulandı; ardından
+  prerelease görünür yapıldı. Anonim HTTP 200 ve indirme boyutları doğrulandı.
+  Eski v1.2.1-experimental.1 / v1.2.2-experimental.1 metadata ve asset id/name/
+  digest/size/timestamp karşılaştırması aynı; volatile download_count dışlandı.
+  Hiçbir eski tag/release/asset değiştirilmedi.
+- 178/178 Windows testi (atlama yok), Edge UI ve ayrı sentetik gerçek Windows
+  WIC HEIC->PNG/bozuk giriş reddi geçti. Paketlenmiş kütüphanelerin beş-format
+  smoke testi de geçti. Üretim npm audit sıfır bilinen bulgu; native/toolchain
+  lock aynı, minimatch scoped pin 11.0.10. Fixture araçları/görselleri pakete girmez.
+- 1.275 sealed dosya / 90 production dependency; metadata-only 1.276 embedded
+  entry, kaynak ZIP'i 199, optional ZIP üç entry. Exact Git kaynağı/hash/path,
+  manifest/source binding, özgün notice ve 391 native source/recipe hash'i geçti.
+  Yeni BlueOak lisansları toplandı. isarray MIT metni kendi README'sinde;
+  legacy metadata'sı boş busboy/streamsearch MIT LICENSE dosyaları da korunur.
+  Lisans incelemesi scoped text/source-preservation kontrolüdür, hukuk garantisi değil.
+- Yayın kaynak geçmişi: 64 commit / 776 blob / 64 metadata / 13 görsel, özel
+  terimler dahil bulgu yok. Arşiv/source/privacy kontrolleri sezgiseldir; kapsamlı
+  güvenlik/gizlilik garantisi değildir. Bu son kayıt push öncesi ayrıca taranır.
+- publication-evidence.json, download-access-review.json, old-releases-before.json,
+  old-releases-unchanged.json, publication-delivery-review.json,
+  publication-embedded-resource-review.json, publication-license-review.json,
+  production-audit.json ve publication-source-history.json dış kanıtlardır.
+  SHA256SUMS/EN-TR RELEASE-NOTES.md aynı çıktı klasöründe; raporlar asset değildir.
+- EN/TR notlar Windows codec şartını, ortak anahtar/manuel trust ve kişisel
+  Goodnotes/ekran görüntüsü raporlarının kapsamını açıklar. Bekleyenler: yeni
+  kurucunun temiz Windows/iPad kurulumu ve gerçek cihaz QR/UAC/firewall/sertifika
+  uçtan uca kabulü. Kurucu imzasız; çalıştırılmadı. Kişisel kurulum, özel yedek,
+  pano ve aktarım kayıtları okunmadı/değiştirilmedi veya pakete alınmadı.
+
 ## 1.2.3 deneysel yayın hazırlığı — 2026-12-06
 
 - Kullanıcı LionKing53/ClipBridge yayın işini açıkça onayladı. Başlangıç HEAD

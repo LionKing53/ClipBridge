@@ -1,5 +1,17 @@
 # Değişiklik kaydı
 
+## 1.2.3-experimental.1 yayımlandı — 2026-12-06
+
+- 638636b kaynak/tag: yeni tek EXE, eşleşen kaynak ZIP'i, checksum ve isteğe
+  bağlı EXE/rehber ZIP'i birlikte yayımlandı. Server SHA-256/size ve anonim
+  erişim doğrulandı; eski 1.2.1/1.2.2 release/asset'leri aynı kaldı.
+- HEIC codec bağımlılığı, ek cihaz public-CA QR'ı ve ortak anahtar sınırları EN/TR
+  notlarda açık. 178/178 test, Edge UI, sentetik gerçek WIC dönüşümü, paket/source/
+  lisans/geçmiş kapıları geçti; production npm audit sıfır bilinen bulgu.
+- Kurucu imzasız, temiz Windows/iPad ve gerçek QR/Windows izin kabulü bekler.
+  Kişisel aktarım başarısı bu testlerin yerine sayılmadı. Kurucu/uygulama
+  çalıştırılmadı; kişisel kurulum/veriler veya özel yedekler değiştirilmedi.
+
 ## 1.2.3-experimental.1 hazırlığı — 2026-12-06
 
 - 49a2360 HEIC/HEIF -> PNG ve 1c251a0 ek cihaz sertifika QR'ı için yeni tek EXE

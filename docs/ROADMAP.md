@@ -1,5 +1,13 @@
 # Geliştirme ve yayın kapıları
 
+2026-12-06 son yayın: v1.2.3-experimental.1, tag/paket kaynağı 638636b. Tek EXE,
+eşleşen kaynak ZIP'i ve checksum (optional rehber ZIP'iyle) aynı release'te;
+server hash/size/anonim erişim geçti. Eski 1.2.1/1.2.2 metadata/asset'leri aynı.
+178/178 Windows testi, Edge UI, sentetik gerçek WIC HEIC dönüşümü, paket/source/
+lisans/history kapıları geçti. HEIC Windows codec'i gerektirir; ortak anahtar ve
+manuel sertifika güveni sürer. Yeni temiz Windows/iPad kurucusu ve gerçek QR/
+Windows izin kabulü bekler. Kurucu imzasız, çalıştırılmadı; kişisel kurulum aynı.
+
 2026-12-06: v1.2.3-experimental.1 kullanıcı onayıyla hazırlanıyor. HEIC/HEIF
 Windows codec desteği varsa PNG'ye çevrilir; ek cihaz QR'ı mevcut public CA'yı
 süreli sunar. 178/178 test, Edge UI, sentetik gerçek WIC dönüşümü geçti; npm
