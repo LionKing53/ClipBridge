@@ -7,7 +7,7 @@
   dönüşümü kullanır. Windows'ta sentetik gerçek dönüşüm ve 178/178 test geçti.
 - `49a2360` kişisel kuruluma iki program dosyasıyla uygulandı. Özel yedek,
   korunan veri özetleri, kurulu dönüşüm ve yeniden başlatma kontrolü geçti.
-  Gerçek iPad aktarımı henüz denenmedi.
+  Kullanıcı, Goodnotes görsel aktarımını yerel ağ ve Tailscale üzerinden doğruladı.
 
 ## Kişisel kurulum — 2026-11-05
 
