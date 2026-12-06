@@ -9,7 +9,7 @@
     "desktop/app.js", "desktop/index.html", "desktop/style.css",
     "desktop/theme.css", "desktop/theme.js", "desktop/setup.css",
     "src/app.js", "src/boot.js", "src/certificate-bootstrap.js",
-    "src/clipboard-media.js", "src/clipboard.js", "src/clipboard-process.js", "src/config.js",
+    "src/clipboard-media.js", "src/heic.js", "src/clipboard.js", "src/clipboard-process.js", "src/config.js",
     "src/desktop-server.js", "src/diagnostics.js", "src/errors.js",
     "src/history.js", "src/info.js", "src/local-network.js", "src/managed-http.js",
     "src/local-services.js", "src/network-manager.js", "src/network-policy.js",

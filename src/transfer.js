@@ -9,6 +9,7 @@ import {
   setWindowsClipboardImageAndFile
 } from "./clipboard-media.js";
 import { getWindowsClipboard, setWindowsClipboard } from "./clipboard.js";
+import { normalizeIncomingImage } from './heic.js';
 
 const MAX_FILENAME_LENGTH = 120;
 
@@ -56,9 +57,10 @@ export function createTransferHandlers(config, { onReceived = async () => {}, st
       }
 
       if (item.type === "image") {
-        const { filename, storedPath } = await storeIncomingFile(item);
-        await setWindowsClipboardImageAndFile(item.data, storedPath);
-        await onReceived({ ...item, data: undefined, path: storedPath }).catch(() => {});
+        const image = await normalizeIncomingImage(item);
+        const { filename, storedPath } = await storeIncomingFile(image);
+        await setWindowsClipboardImageAndFile(image.data, storedPath);
+        await onReceived({ ...image, data: undefined, path: storedPath }).catch(() => {});
         return { type: "image", filename };
       }
 

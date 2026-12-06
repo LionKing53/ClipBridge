@@ -1,5 +1,11 @@
 # Değişiklik kaydı
 
+## Unreleased — 2026-12-06
+
+- Windows codec desteği varsa iPad'den gelen HEIC/HEIF pano görselleri otomatik
+  olarak PNG'ye çevrilip kaydedilir ve panoya yazılır. Yerel ağ ve Tailscale aynı
+  dönüşümü kullanır. Windows'ta sentetik gerçek dönüşüm ve 178/178 test geçti.
+
 ## Kişisel kurulum — 2026-11-05
 
 - Açık kullanıcı onayıyla `1c251a0` QR düzeltmesi (`f7106a7` teslim kaynağı) eski

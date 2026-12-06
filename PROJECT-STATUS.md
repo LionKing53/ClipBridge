@@ -1,5 +1,15 @@
 # ClipBridge — proje durumu
 
+## Yayımlanmamış — Goodnotes HEIC aktarımı — 2026-12-06
+
+- Kullanıcı, iPad'deki mevcut kestirmelerden gelen HEIC görsellerin Windows'ta
+  otomatik olarak PNG'ye dönüştürülmesini ve kişisel kuruluma uygulanmasını istedi.
+  HEIC/HEIF görseli kaydetmeden önce Windows görüntü çözücüsüyle PNG'ye çevrilir.
+  JPEG/PNG, metin ve belgeler önceki yolu izler. HEIF çözme desteği kurulu Windows
+  codec'lerine bağlıdır. Dönüşüm 20 saniye, 40 milyon piksel ve 64 MiB çıktıyla sınırlıdır.
+- Windows'ta sentetik HEIC ile gerçek PNG dönüşümü ve bozuk giriş reddi doğrulandı.
+  178/178 kaynak testi ve kaynak kapısı geçti. Gerçek Goodnotes aktarım kabulü ayrı.
+
 ## Kişisel kurulum — sertifika QR uyumluluk yaması — 2026-11-05
 
 - Kullanıcı ayrıca kurulu uygulamaya aktarımı onayladı. Canonical QR düzeltmesi

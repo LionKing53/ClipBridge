@@ -152,6 +152,8 @@
     "source-manifest.json",
     "src/app.js",
     "src/clipboard-media.js",
+    "src/heic.js",
+    "test/heic.test.js",
     "src/clipboard.js",
     "src/config.js",
     "src/desktop-server.js",
